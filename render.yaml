@@ -1,0 +1,22 @@
+# Configuração de deploy no Render (https://render.com).
+# No painel: New > Blueprint > escolher este repositório. O Render lê este arquivo e cria o serviço.
+services:
+  - type: web
+    name: grana
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Endereço do banco no Neon. O Render pede pra colar na hora de criar.
+      - key: DATABASE_URL
+        sync: false
+      # O próprio Render gera um segredo aleatório
+      - key: JWT_SECRET
+        generateValue: true
+      # Recria a conta demo toda vez que o servidor sobe
+      - key: SEED_DEMO
+        value: "true"

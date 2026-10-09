@@ -19,17 +19,23 @@ export function AuthPage({ mode }: AuthPageProps) {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  async function handleSubmit(event: FormEvent) {
+  function handleSubmit(event: FormEvent) {
     event.preventDefault(); // sem isso o navegador recarrega a página ao enviar o form
+    submit(() => (isRegister ? register(name, email, password) : login(email, password)));
+  }
+
+  // Atalho pra quem só quer conhecer o projeto (recrutador não quer criar conta!)
+  function handleDemoLogin() {
+    submit(() => login("demo@grana.dev", "demo12345"));
+  }
+
+  // Parte comum dos dois botões: mostra "Aguarde...", chama a API e trata o erro
+  async function submit(action: () => Promise<void>) {
     setError("");
     setSubmitting(true);
 
     try {
-      if (isRegister) {
-        await register(name, email, password);
-      } else {
-        await login(email, password);
-      }
+      await action();
       // Não preciso redirecionar: quando o usuário é salvo no contexto,
       // o App troca sozinho para as rotas de quem está logado.
     } catch (err) {
@@ -85,6 +91,11 @@ export function AuthPage({ mode }: AuthPageProps) {
 
         <button className="button" disabled={submitting}>
           {submitting ? "Aguarde..." : isRegister ? "Criar conta" : "Entrar"}
+        </button>
+
+        {/* type="button" pra esse botão não enviar o formulário */}
+        <button type="button" className="button secondary" onClick={handleDemoLogin} disabled={submitting}>
+          Testar com a conta demo
         </button>
 
         <p className="muted auth-switch">

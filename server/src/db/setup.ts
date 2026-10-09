@@ -1,15 +1,12 @@
 // Script que cria as tabelas no banco.
 // Rodar uma vez com: npm run db:setup
+// (Em produção não precisa: o servidor já faz isso sozinho ao subir.)
 
-import { readFile } from "node:fs/promises";
 import { pool } from "../db.js";
-
-// O schema.sql fica na mesma pasta deste arquivo
-const schemaPath = new URL("./schema.sql", import.meta.url);
-const sql = await readFile(schemaPath, "utf-8");
+import { runMigrations } from "./migrate.js";
 
 try {
-  await pool.query(sql);
+  await runMigrations();
   console.log("Tabelas criadas (ou já existiam). Tudo certo!");
 } catch (error) {
   console.error("Não consegui criar as tabelas:", error);

@@ -4,6 +4,12 @@ Aplicação full stack para organizar entradas e saídas do mês, separar gastos
 
 ![CI](https://github.com/MuriloReis93/grana/actions/workflows/ci.yml/badge.svg)
 
+### 🔗 [Acesse o Grana online](https://grana.onrender.com)
+
+Na tela de login, clique em **"Testar com a conta demo"** para entrar sem precisar criar conta.
+
+> O servidor é gratuito e "dorme" quando fica sem uso. O primeiro acesso pode levar até 1 minuto.
+
 **Stack:** React + TypeScript (Vite) · Node.js + Express · PostgreSQL · JWT · Zod · Recharts · Vitest · GitHub Actions
 
 <!-- Dica: tire um print do dashboard, salve em docs/dashboard.png e descomente a linha abaixo -->
@@ -94,6 +100,15 @@ npm run dev              # http://localhost:5173
 
 Com o seed rodado, entre com **demo@grana.dev** / **demo12345**.
 
+## Deploy
+
+O projeto está no ar com:
+
+- **[Render](https://render.com):** um único serviço Node. A API também entrega o front-end já compilado, então fica tudo num endereço só. A configuração está em [`render.yaml`](render.yaml).
+- **[Neon](https://neon.tech):** PostgreSQL gerenciado.
+
+Ao subir, o servidor cria as tabelas que faltam e recria a conta demo (`SEED_DEMO=true`). Assim os dados de exemplo sempre acompanham o mês atual.
+
 ## Testes
 
 ```bash
@@ -123,7 +138,6 @@ O GitHub Actions roda a checagem de tipos, os testes da API e o build do front a
 - [ ] Transações recorrentes (lançar o aluguel todo mês automaticamente)
 - [ ] Importar extrato do banco em CSV
 - [ ] Testes de integração das rotas com um banco de teste
-- [ ] Deploy (front na Vercel e API + banco no Render)
 
 ---
 

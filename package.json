@@ -1,0 +1,12 @@
+{
+  "name": "grana",
+  "private": true,
+  "description": "Grana — controle financeiro pessoal (React + Node + PostgreSQL)",
+  "scripts": {
+    "build": "npm ci --prefix server --include=dev && npm ci --prefix web --include=dev && npm run build --prefix server && npm run build --prefix web",
+    "start": "node server/dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
