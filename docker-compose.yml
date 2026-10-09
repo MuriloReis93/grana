@@ -1,0 +1,16 @@
+# Opcional: sobe um Postgres pronto pra usar, se você tiver Docker.
+# docker compose up -d
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: grana
+      POSTGRES_PASSWORD: grana
+      POSTGRES_DB: grana
+    ports:
+      - "5432:5432"
+    volumes:
+      - grana-data:/var/lib/postgresql/data
+
+volumes:
+  grana-data:
